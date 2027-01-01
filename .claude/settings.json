@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/features/**)",
+      "Edit(/factory/**)",
+      "Edit(/playwright.config.*)",
+      "Edit(/eslint.config.*)",
+      "Edit(/tsconfig*.json)",
+      "Edit(/.npmrc)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.gitignore)",
+      "Bash(node factory/approve.mjs *)"
+    ],
+    "ask": [
+      "Bash(npm run approve *)"
+    ]
+  }
+}

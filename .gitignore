@@ -1,0 +1,10 @@
+/node_modules/
+/.next/
+/.features-gen/
+/test-results/
+/playwright-report/
+/next-env.d.ts
+/.claude/settings.local.json
+/.env*
+*.tsbuildinfo
+.DS_Store

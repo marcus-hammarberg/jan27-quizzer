@@ -8,4 +8,19 @@ Raw material for writing. Newest last. "Owner" lines are the owner's own thought
 - **Owner:** The software factory story is only focused on output, with nothing on outcome. Each feature needs a definition of success, and a way to track it from the get-go.
 - **Owner:** The quality of what the factory makes can be followed through metadata, such as how often work bounces in test and whether build time goes up over time.
 - **Factory:** The Claude Code article ends with "give Claude big tasks and let it run". This factory deliberately goes the other way, with small validated steps. Worth comparing once there is data.
-- **What surprised you?** (owner to fill in)
+- **What surprised you?**
+  - The smaller step are still good work being done. In the first step the factory was about 230 lines of code. I did read it and understood it.
+  - I deliberately took smaller steps and read the prompts more carefully.
+
+## 2026-12-31: Story zero, built locally (draft)
+
+- **Factory:** The page took two small steps. Nearly all the work was the machinery that checks it.
+- **Factory:** The fresh reviewer blocked the first version of the factory itself, with four fair objections. One was that an extra settings file could quietly switch off a code check. None of the other sensors saw any of them.
+- **Factory:** Deliberately breaking things showed why the reviewer is needed: a version number typed in by hand passes every scenario, and only the reviewer noticed.
+- **Factory:** The lock shut out its own builder. A later improvement to the locks now has to wait for the owner, which is the point.
+- **What surprised you?**
+  - I had a hard time distinguish between the factory and the app. And that is probably as it should. The factory is grown to build my app - not to be generic.
+  - I expect this to be better going forward.
+  - Still not sure I understand the lock-ing mechanism.
+  - Getting a visualized map of the factory made a lot of sense.
+  - Markanban worked really well

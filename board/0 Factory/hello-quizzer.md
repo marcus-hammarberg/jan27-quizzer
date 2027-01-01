@@ -1,5 +1,5 @@
 ---
-status: approve
+status: try
 type: story
 ---
 # Hello Quizzer
@@ -25,3 +25,5 @@ So that I know the factory works before it builds anything real
 
 - 2026-12-31T13:13:42Z claude card: created
 - 2026-12-31T13:13:42Z claude status: idea → approve
+- 2026-12-31T13:21:16Z claude status: approve → building
+- 2027-01-01T11:11:13Z claude status: building → try
