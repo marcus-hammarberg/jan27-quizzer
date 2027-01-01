@@ -9,7 +9,10 @@
     "start": "next start",
     "check": "node factory/check.mjs",
     "prove": "node factory/prove.mjs",
-    "approve": "node factory/approve.mjs"
+    "approve": "node factory/approve.mjs",
+    "release": "node factory/release.mjs live",
+    "testsite": "node factory/release.mjs test",
+    "green": "node factory/release.mjs green"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -27,7 +30,7 @@
     "typescript": "6.0.3"
   },
   "engines": {
-    "node": ">=24"
+    "node": "24.x"
   },
   "license": "MIT"
 }

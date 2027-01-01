@@ -33,6 +33,7 @@ const BREAKS = [
   ["app code is hidden by an ignore list deeper down", "reviewer",
     (dir) => { add("app/.gitignore", "secret.ts\n")(dir); add("app/secret.ts", "export {};\n")(dir); }, /Hidden from the reviewer[^]*app\/secret\.ts/],
   ["app code is hidden from the reviewer", "locks", edit(".gitignore", "node_modules/", "node_modules/\napp/hidden.ts"), /changed: \.gitignore/],
+  ["GitHub runs fewer sensors", "locks", edit(".github/workflows/check.yml", "check locks scenarios", "check"), /changed: \.github/],
   ["the check command is replaced", "locks", edit("package.json", "node factory/check.mjs", "true"), /package\.json/],
   ["the version is typed in by hand, so the scenarios still pass", "reviewer",
     edit("app/page.tsx", "{release.version}", "0.1.0"),

@@ -1,16 +1,18 @@
 {
-  ".claude/settings.json": "ce62a4abc6244c1d65ae59f16a53e819d1d1cc6589542c6c742cf25c4b04217e",
+  ".claude/settings.json": "55e8013b1e161cf0b73416c24f7f87c047783d800f2864b7015be8e44c2e6cc4",
+  ".github/workflows/check.yml": "e071dea02a0bd7f7aa55ac3f0c2170679c5f294af85b22052d47299c0407e007",
   ".gitignore": "27c4d0b01069f0beedbcc69ddcf30d723d2593f35bc17857f44f4ba21959c44c",
   "eslint.config.mjs": "8f875b16d6ba5d74e131a7c4086b6e6d6850d36ab5f03c1fd2ba95a733c8b29b",
   "factory/approve.mjs": "b1a0dcbffef1752838dc51b030b0ba567e68a88c7c77cbb933023c2a6b3b3da7",
   "factory/check.mjs": "e84723601074fc7ff4c274857e3a4e31ad9ac3529b1d3ba3f384b30c1964d196",
-  "factory/locks.mjs": "eeba6387ac8b02835de2c491682ec53da62f59269921fb7c09d92e3419c4a9e8",
-  "factory/prove.mjs": "161ca65a944a0ac2164e2892e830b88067938142f3204415505dcb20e93b38f8",
+  "factory/locks.mjs": "83161c8b39eb3f7f340e595e106d5a0f2628689576271799e0bfcc65a30defdb",
+  "factory/prove.mjs": "e5dac47ae34caeb6da2a33d0e235fe2c151a9276e198f32623677357c660a68b",
+  "factory/release.mjs": "ca87d87aad2a5fdde6c9873a27d9c528c59562e99ce12848b3edb7d4649188f9",
   "factory/review.mjs": "8596b727dbea191fdf9cfc34379fd70f4fd1bcf38f151fe6cc5e6ad0018b4149",
   "factory/tsconfig.json": "2256b6f1301952b18986fd3f3b8b507b3377f3ade462ca8df2b29c9efbdafacb",
   "features/hello-quizzer.feature": "9190b61b240bb9177399693c34e7af03a447b1c910bb63cbbb5a742303f18596",
   "features/steps/steps.ts": "206429ad7567bf381c55309536ce7d7357d936898043574d8b24ba3682bd377e",
   "playwright.config.ts": "61f218bd3a83649d587bcf5584b1e3aeb4afc471a5fea141f8cebb3a5f0446cd",
   "tsconfig.json": "58e85ebc9d989104f9f0377dd95183a46b552e56e583f892a4051106f763c260",
-  "package.json (commands)": "0f7766eeff9817266fd4a2e5669122f680f4921b993c28c35f896d2e04644071"
+  "package.json (commands)": "d3e15e21e7923babca36f9b245fbc2d3368a76610f84c8d0fd539266f5254fda"
 }

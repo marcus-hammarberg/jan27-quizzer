@@ -3,18 +3,24 @@
     "deny": [
       "Edit(/features/**)",
       "Edit(/factory/**)",
+      "Edit(/.github/**)",
       "Edit(/playwright.config.*)",
       "Edit(/eslint.config.*)",
       "Edit(/tsconfig*.json)",
       "Edit(/.npmrc)",
       "Edit(/.claude/settings.json)",
       "Edit(/.gitignore)",
-      "Bash(node factory/approve.mjs *)"
+      "Bash(node factory/approve.mjs *)",
+      "Bash(node factory/release.mjs *)",
+      "Bash(*vercel* deploy *)",
+      "Bash(*vercel* promote *)",
+      "Bash(*vercel*--prod*)"
     ],
     "ask": [
       "Bash(npm run approve *)",
       "Bash(git tag *)",
-      "Bash(git update-ref *)"
+      "Bash(git update-ref *)",
+      "Bash(npm run release *)"
     ]
   }
 }

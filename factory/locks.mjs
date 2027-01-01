@@ -5,7 +5,7 @@ import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const LOCK = "factory/approved.json";
-const LOCKED_FOLDERS = ["features", "factory"];
+const LOCKED_FOLDERS = ["features", "factory", ".github"];
 // By pattern, because an extra file such as .npmrc or eslint.config.js can switch off a sensor.
 // .gitignore, because the reviewer never sees ignored files.
 const LOCKED_FILES = /^(playwright\.config\..+|eslint\.config\..+|tsconfig.*\.json|\.npmrc|\.gitignore)$/;
