@@ -97,5 +97,5 @@ The owner's observation: the software factory story today is only about output, 
 Decided by the owner on 2026-12-31, after story zero mixed the two.
 
 - **Factory changes and app changes go in separate stories**, so the board shows how much effort goes into each.
-- **Translations before code.** `features/steps/` turns the Gherkin sentences into browser actions. After the owner approves the scenarios, the builder writes the translations, the reviewer checks that they are honest, and the owner locks both together. Only then is app code written. Both are drafted in `drafts/`, and approving moves them into `features/`, which stays closed to the builder.
+- **Step definitions before code.** `features/steps/` holds the step definitions, which turn the Gherkin sentences into browser actions (run by playwright-bdd). After the owner approves the scenarios, the builder writes the step definitions, the reviewer checks that they are honest, and the owner locks both together. Only then is app code written. Both are drafted in `drafts/`, and approving moves them into `features/`, which stays closed to the builder.
 - **Trunk-based.** Work is committed straight to `main`, in small steps, without story branches.
