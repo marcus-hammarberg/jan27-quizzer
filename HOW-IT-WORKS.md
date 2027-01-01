@@ -23,6 +23,7 @@ sequenceDiagram
 
     rect rgb(255, 247, 230)
     Note over You,Sites: 2. Build it (card: building)
+    Note over Builder: App code is written by a cheaper model (Sonnet)
     loop One scenario at a time
         Builder->>Checks: Run the scenario, see it fail
         Builder->>Builder: Write just enough code
@@ -67,7 +68,7 @@ sequenceDiagram
 ## Who does what
 
 - **You** decide whether it is the right thing. You step in twice: approving the scenarios, which includes a yes to locking them, and trying the app.
-- **The builder** challenges your story, then writes the code.
+- **The builder** is two Claudes. The one in the chat challenges your story and writes the scenarios and step definitions. A cheaper one (Sonnet) writes the app code.
 - **The automatic checks** are programs. They have no opinions: something passes or it fails.
 - **The reviewer** is a separate Claude that starts fresh each time. It judges the code against the story, and can block it. It does not judge whether the story is a good idea.
 
@@ -75,6 +76,6 @@ sequenceDiagram
 
 - **The app** is what players use: `app/`.
 - **The spec** is your scenarios and their step definitions: `features/`. Locked.
-- **The factory** is the checks, the reviewer and the locks: `factory/`. Locked.
+- **The factory** is the checks, the reviewer and the locks: `factory/`, and the cheaper builder's instructions in `.claude/agents/`. Locked.
 
 The lock is a sealed envelope around the exam questions. The builder can change its answers (the app), but not the questions (the spec and the factory). When the prompt asks you to lock something, ask yourself: did I agree to change the questions?

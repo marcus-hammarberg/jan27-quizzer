@@ -14,12 +14,13 @@ function changeSinceAccepted() {
     execFileSync("git", args, { encoding: "utf8", maxBuffer: 1e8, stdio: "pipe", env: { ...process.env, ...env } }).trim();
   // The `accepted` tag marks the last version the owner accepted. Before the first one, review everything.
   const base = git(["tag", "-l", "accepted"]) || git(["hash-object", "-t", "tree", "/dev/null"]);
+  // Leaves out the board and the documents in the top folder. Other .md files can be instructions to an agent.
   // A throwaway index, so new files are included without touching the real one.
   const dir = mkdtempSync(join(tmpdir(), "quizzer-review-"));
   try {
     const env = { GIT_INDEX_FILE: join(dir, "index") };
     git(["add", "-A"], env);
-    return git(["diff", "--cached", base, "--", ".", ":!package-lock.json", ":!*.md", ":!factory/approved.json"], env);
+    return git(["diff", "--cached", base, "--", ".", ":!package-lock.json", ":!board", ":(exclude,glob)*.md", ":!factory/approved.json"], env);
   } finally {
     rmSync(dir, { recursive: true });
   }

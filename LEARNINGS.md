@@ -25,25 +25,30 @@ Raw material for writing. Newest last. "Owner" lines are the owner's own thought
   - Getting a visualized map of the factory made a lot of sense.
   - Markanban worked really well
 
-
 ## 2027-01-01: Story zero goes live (draft)
 
 - **Factory:** The route works from start to end: approve, build, check, try on the test site, accept, release, check the live site.
 - **Factory:** Vercel had its own opinion. It puts the first version of a new project straight on the live site, so our "try before live" rule needed an exception on its first day.
 - **Factory:** The owner asked why approval needed a terminal command when everything else is a conversation. That led to a better design than the one the builder had made alone.
-- **What surprised you?** (owner to fill in)
-
+- **What surprised you?** This works better than having to paste commands.
 
 ## 2027-01-01: Only the owner moves the accepted marker (draft)
 
 - **Factory:** The first test failed because the owner pressed yes by accident. The lock worked, but a yes/no prompt is only as good as the attention of the person answering it.
 - **Factory:** Answering no stops the builder completely, until the owner says how to go on. That is a good default for a lock.
-- **What surprised you?** (owner to fill in)
-
+- **What surprised you?** VERY easy to become complacent and just press yes on everything.
 
 ## 2027-01-01: GitHub checks every commit (draft)
 
 - **Factory:** The reviewer found a real hole that every other sensor missed. The release rule trusted a commit number that the builder typed in by hand, so unchecked code could have been released as checked.
 - **Factory:** A promise ("only green goes live") became a rule the builder cannot quietly skip. The first draft was only a promise with a script around it.
 - **Factory:** The builder closed the lock before the reviewer was done, so the owner had to open it twice. Review first, lock last.
-- **What surprised you?** (owner to fill in)
+- **What surprised you?** I would never have caught this. The factory really works.
+
+## 2027-01-01: A cheaper builder (draft)
+
+- **Factory:** The owner asked why the numbers needed a file of their own. They went onto the story cards instead, which was simpler.
+- **Factory:** The reviewer skipped every document file, so it would never have seen the new builder's instructions. Instructions to an agent are part of the factory, also when they look like a document.
+- **Factory:** The builder was refused three times, and twice blamed the wrong thing. The likely cause was one unnecessary line that the owner's own rules forbid. Without that line it went through.
+- **Factory:** Whether cheaper is good enough is still unknown. The nickname story gives the first numbers.
+- **What surprised you?** Still not sure about how this lock thing works. Need to read up on that.

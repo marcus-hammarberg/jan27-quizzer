@@ -9,6 +9,7 @@
       "Edit(/tsconfig*.json)",
       "Edit(/.npmrc)",
       "Edit(/.claude/settings.json)",
+      "Edit(/.claude/agents/**)",
       "Edit(/.gitignore)",
       "Bash(node factory/approve.mjs *)",
       "Bash(node factory/release.mjs *)",
