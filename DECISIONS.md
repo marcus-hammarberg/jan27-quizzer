@@ -108,3 +108,14 @@ Decided by the owner on 2026-12-31, after story zero mixed the two.
 - The version number goes up with every release, so it is clear which one is being tried.
 - Each test version gets its own address, open to anyone who has the link.
 - **One exception, approved by the owner on 2027-01-01:** Vercel always puts the first version of a new project on the live site, so the hello page was live before it had been tried on the test site.
+
+## Changing the factory itself
+
+1. Prepare and test the change in a copy of the project, and let the reviewer pass it there.
+2. The owner opens the lock: `! mv .claude/settings.json .claude/settings.off.json`
+3. The builder brings in the tested files and closes the lock.
+4. The builder runs `npm run approve`, and the owner says yes in the prompt.
+
+Review first, lock last, so the owner only opens it once. When the owner answers no to a prompt, the builder stops and waits.
+
+Suggested, not decided: a new marker for each accepted version, such as `accepted-0.1.1`, because GitHub's copy of the `accepted` marker cannot be moved without force. The reviewer uses the local one.

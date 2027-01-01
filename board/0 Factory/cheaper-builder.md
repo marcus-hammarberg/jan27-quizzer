@@ -19,6 +19,10 @@ So that stories cost less without getting worse
 - The reviewer stays on Sonnet. It is the safety net, so it does not get cheaper.
 - After three failed attempts at a scenario, Opus tries once before the owner is asked.
 
+**Smallest version:** one builder subagent on Sonnet with short instructions, locked like the sensors, and one line per story with the numbers above. Refactoring and the extra Opus attempt can wait.
+
+**Try it on:** the story about joining with a nickname.
+
 **Watch out for:** a subagent reads up on the project each time, so tiny stories may save little.
 
 ## Changelog
