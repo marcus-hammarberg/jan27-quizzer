@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  "supportEntry": ["factory/*.mjs", "features/steps/*.ts"],
+  "ignoreBinaries": ["claude"],
+  "ignoreDependencies": ["fallow"],
+  "keepExportTags": [],
+  "duplication": { "mode": "structural", "tests": { "ignore": false }, "ignoreDefaults": false },
+  "health": { "maxCyclomatic": 10, "maxCognitive": 15, "maxFileLines": 300, "inlineThresholdOverrides": false },
+  "rules": { "high-crap-score": "off" }
+}

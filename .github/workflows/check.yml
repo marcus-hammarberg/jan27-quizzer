@@ -17,4 +17,4 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       # Everything but the reviewer, which would need a paid key stored on GitHub.
-      - run: npm run check locks scenarios types lint security
+      - run: npm run check locks scenarios types lint quality security

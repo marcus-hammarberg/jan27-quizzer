@@ -8,6 +8,8 @@
       "Edit(/eslint.config.*)",
       "Edit(/tsconfig*.json)",
       "Edit(/.npmrc)",
+      "Edit(/.fallow*)",
+      "Edit(/fallow*)",
       "Edit(/.claude/settings.json)",
       "Edit(/.claude/agents/**)",
       "Edit(/.gitignore)",

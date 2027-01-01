@@ -7,6 +7,9 @@ export const SENSORS = {
   scenarios: ["All scenarios pass in a real browser", "npx bddgen && npx playwright test"],
   types: ["Code check: types", "npx tsc -p factory"],
   lint: ["Code check: common mistakes", "npx eslint . --max-warnings 0 --no-inline-config"],
+  // Nothing may silence fallow: no comments in the app (git grep answers 1 when it finds none), and no hidden plugins.
+  quality: ["Code check: unused, duplicated or complicated code",
+    "git grep --untracked -inE 'fallow-(ignore|override)|@expected-unused' -- ':!*.md' ':!factory'; test $? -eq 1 && ! ls -d .fallow/plugins 2>/dev/null && npx fallow --no-cache --fail-on-findings --quiet"],
   security: ["Code check: known security holes", "npm audit"],
   reviewer: ["Fresh reviewer", "node factory/review.mjs"],
 };

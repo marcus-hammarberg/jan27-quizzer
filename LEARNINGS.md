@@ -52,3 +52,11 @@ Raw material for writing. Newest last. "Owner" lines are the owner's own thought
 - **Factory:** The builder was refused three times, and twice blamed the wrong thing. The likely cause was one unnecessary line that the owner's own rules forbid. Without that line it went through.
 - **Factory:** Whether cheaper is good enough is still unknown. The nickname story gives the first numbers.
 - **What surprised you?** Still not sure about how this lock thing works. Need to read up on that.
+
+## 2027-01-01: Watch code quality with fallow (draft)
+
+- **Factory:** The owner asked for checks on GitHub that were already there. With this many changes in a day, the factory is hard to keep in your head, also for the one who owns it.
+- **Factory:** Adding the check was quick. Most of the work was finding the ways around it: comments, a hidden plugin folder, and files that only look like tests. The reviewer found the last two.
+- **Factory:** The reviewer does not find the same things every time. It passed a hole once and blocked it on the next run, after the owner had already approved. Suggestion: run it three times on factory changes before the owner opens the lock.
+- **Factory:** Checking the whole project turned out simpler than comparing with the last version, because the project was still clean. That is a reason to add such a check early.
+- **What surprised you?** (owner to fill in)

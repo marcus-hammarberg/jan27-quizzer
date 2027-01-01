@@ -8,7 +8,7 @@ const LOCK = "factory/approved.json";
 const LOCKED_FOLDERS = ["features", "factory", ".github", ".claude/agents"];
 // By pattern, because an extra file such as .npmrc or eslint.config.js can switch off a sensor.
 // .gitignore, because the reviewer never sees ignored files.
-const LOCKED_FILES = /^(playwright\.config\..+|eslint\.config\..+|tsconfig.*\.json|\.npmrc|\.gitignore)$/;
+const LOCKED_FILES = /^(playwright\.config\..+|eslint\.config\..+|tsconfig.*\.json|\.npmrc|\.gitignore|\.?fallow.+)$/;
 const SETTINGS = ".claude/settings.json";
 
 const hash = (data) => createHash("sha256").update(data).digest("hex");

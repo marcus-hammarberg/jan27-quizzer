@@ -13,7 +13,7 @@ A dark software factory: the owner writes user stories and Gherkin acceptance cr
 3. **Start with four sensors:**
    - the approved Gherkin runs as real browser tests
    - all earlier scenarios still pass
-   - basic automatic code checks (types, lint, known security holes)
+   - basic automatic code checks (types, lint, known security holes, and since 2027-01-01 unused, duplicated or complicated code)
    - a fresh reviewer agent that did not write the code
 4. **The factory grows from its misses.** For each rejected story or escaped bug, ask "which sensor should have caught this?" before fixing it. Sensor changes need the owner's approval, described in plain language.
 5. **Small steps.** About five scenarios per story at most; above that the factory stops and proposes a split. It builds one scenario at a time, and everything must pass before the next begins.
@@ -40,7 +40,8 @@ Chosen by Claude, since the owner does not read the code. Kept boring.
 
 - Next.js and TypeScript: one app for phones, host and big screen, and it runs on Vercel.
 - Playwright runs the Gherkin in a real browser, at phone size.
-- TypeScript, ESLint and `npm audit` are the basic code checks.
+- TypeScript, ESLint, fallow and `npm audit` are the basic code checks.
+- Fallow (`npm run check quality`) fails on unused code and packages, code written twice (also when only the names differ), circular dependencies, functions with more than 10 paths or that are hard to follow, and files over 300 lines. It judges the whole project, not only the latest change. The limits are in `.fallowrc.json`, which is locked.
 - The reviewer is a separate Claude agent that gets the story and the change, not the builder's reasoning.
 - No database until a story needs one.
 

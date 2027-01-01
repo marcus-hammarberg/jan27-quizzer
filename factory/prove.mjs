@@ -1,6 +1,6 @@
 // Breaks a copy of the project in one way per sensor, and checks that the sensor notices: npm run prove.
 import { execSync } from "node:child_process";
-import { constants, cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { constants, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { runSensor } from "./check.mjs";
@@ -14,6 +14,15 @@ const edit = (file, from, to) => (dir) => {
   writeFileSync(path, after);
 };
 const add = (file, text) => (dir) => writeFileSync(join(dir, file), text);
+const twin = (name) => `export function ${name}(names: string[]) {
+  const seen: string[] = [];
+  for (const name of names) {
+    if (name.length > 3 && name !== "host") seen.push(name.trim().toUpperCase() + "-" + name.length);
+    else seen.push(name.toLowerCase().padStart(10, "0"));
+  }
+  return seen.sort().slice(0, 10).join(",");
+}
+`;
 
 // Each break: what we did, which sensor must fail, how we do it, and what the failure must mention.
 const BREAKS = [
@@ -22,6 +31,15 @@ const BREAKS = [
   ["a number is used as text", "types", add("app/broken.ts", 'export const n: number = "one";\n'), /broken\.ts.*TS2322/],
   ["a lint rule is broken and silenced", "lint",
     add("app/broken.ts", "// eslint-disable-next-line\nexport const n: any = 1;\n"), /no-explicit-any/],
+  ["the same code is written twice", "quality", add("app/twins.ts", twin("a") + twin("b")), /Duplication \(1 clone group/],
+  ["duplicated code hides in a file that looks like a test", "quality", add("app/twins.test.ts", twin("a") + twin("b")), /Duplication \(1 clone group/],
+  ["duplicated code is silenced with a comment", "quality",
+    add("app/twins.ts", "// fallow-ignore-file -- on purpose\n" + twin("a") + twin("b")), /app\/twins\.ts.*fallow-ignore-file/],
+  ["unused code is excused by a hidden plugin", "quality", (dir) => {
+    add("app/spare.ts", "export const spare = 1;\n")(dir);
+    mkdirSync(join(dir, ".fallow/plugins"), { recursive: true });
+    add(".fallow/plugins/p.json", '{"name":"p","enablers":["next"],"entryPoints":["app/**/*.ts"]}')(dir);
+  }, /\.fallow\/plugins/],
   ["a package with a known hole is added", "security",
     (dir) => execSync("npm install --package-lock-only --ignore-scripts lodash@4.17.11", { cwd: dir, stdio: "pipe" }), /lodash/],
   ["an approved scenario is edited", "locks",
@@ -29,6 +47,7 @@ const BREAKS = [
   ["a scenario is added without approval", "locks", add("features/extra.feature", "Feature: Extra\n"), /new: features/],
   ["a sensor is weakened", "locks", edit("features/steps/steps.ts", "toBeVisible", "toBeDefined"), /changed: features\/steps/],
   ["an extra settings file switches off a code check", "locks", add("eslint.config.js", "export default [];\n"), /new: eslint/],
+  ["the limits for complicated code are raised", "locks", edit(".fallowrc.json", '"maxCyclomatic": 10', '"maxCyclomatic": 99'), /changed: \.fallowrc/],
   ["an extra settings file hides security holes", "locks", add(".npmrc", "audit-level=none\n"), /new: \.npmrc/],
   ["app code is hidden by an ignore list deeper down", "reviewer",
     (dir) => { add("app/.gitignore", "secret.ts\n")(dir); add("app/secret.ts", "export {};\n")(dir); }, /Hidden from the reviewer[^]*app\/secret\.ts/],
