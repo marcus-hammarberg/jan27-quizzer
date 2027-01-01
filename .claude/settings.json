@@ -12,7 +12,9 @@
       "Bash(node factory/approve.mjs *)"
     ],
     "ask": [
-      "Bash(npm run approve *)"
+      "Bash(npm run approve *)",
+      "Bash(git tag *)",
+      "Bash(git update-ref *)"
     ]
   }
 }

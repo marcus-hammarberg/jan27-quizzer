@@ -1,5 +1,5 @@
 ---
-status: approve
+status: live
 type: story
 ---
 # Only the owner moves the accepted marker
@@ -22,3 +22,6 @@ So that no code can slip past the reviewer
 
 - 2027-01-01T11:59:58Z claude card: created
 - 2027-01-01T11:59:58Z claude status: idea → approve
+- 2027-01-01T12:01:01Z claude status: approve → building
+- 2027-01-01T12:03:52Z claude status: building → try
+- 2027-01-01T12:03:52Z claude status: try → live

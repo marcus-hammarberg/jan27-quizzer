@@ -32,3 +32,10 @@ Raw material for writing. Newest last. "Owner" lines are the owner's own thought
 - **Factory:** Vercel had its own opinion. It puts the first version of a new project straight on the live site, so our "try before live" rule needed an exception on its first day.
 - **Factory:** The owner asked why approval needed a terminal command when everything else is a conversation. That led to a better design than the one the builder had made alone.
 - **What surprised you?** (owner to fill in)
+
+
+## 2027-01-01: Only the owner moves the accepted marker (draft)
+
+- **Factory:** The first test failed because the owner pressed yes by accident. The lock worked, but a yes/no prompt is only as good as the attention of the person answering it.
+- **Factory:** Answering no stops the builder completely, until the owner says how to go on. That is a good default for a lock.
+- **What surprised you?** (owner to fill in)
