@@ -24,3 +24,11 @@ Raw material for writing. Newest last. "Owner" lines are the owner's own thought
   - Still not sure I understand the lock-ing mechanism.
   - Getting a visualized map of the factory made a lot of sense.
   - Markanban worked really well
+
+
+## 2027-01-01: Story zero goes live (draft)
+
+- **Factory:** The route works from start to end: approve, build, check, try on the test site, accept, release, check the live site.
+- **Factory:** Vercel had its own opinion. It puts the first version of a new project straight on the live site, so our "try before live" rule needed an exception on its first day.
+- **Factory:** The owner asked why approval needed a terminal command when everything else is a conversation. That led to a better design than the one the builder had made alone.
+- **What surprised you?** (owner to fill in)
