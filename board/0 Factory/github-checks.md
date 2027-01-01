@@ -1,5 +1,5 @@
 ---
-status: try
+status: live
 type: story
 ---
 # GitHub checks every commit
@@ -25,3 +25,4 @@ So that the builder's computer is not the only judge
 - 2027-01-01T12:05:28Z claude status: idea → approve
 - 2027-01-01T12:05:28Z claude status: approve → building
 - 2027-01-01T12:11:07Z claude status: building → try
+- 2027-01-01T12:14:28Z claude status: try → live

@@ -39,3 +39,11 @@ Raw material for writing. Newest last. "Owner" lines are the owner's own thought
 - **Factory:** The first test failed because the owner pressed yes by accident. The lock worked, but a yes/no prompt is only as good as the attention of the person answering it.
 - **Factory:** Answering no stops the builder completely, until the owner says how to go on. That is a good default for a lock.
 - **What surprised you?** (owner to fill in)
+
+
+## 2027-01-01: GitHub checks every commit (draft)
+
+- **Factory:** The reviewer found a real hole that every other sensor missed. The release rule trusted a commit number that the builder typed in by hand, so unchecked code could have been released as checked.
+- **Factory:** A promise ("only green goes live") became a rule the builder cannot quietly skip. The first draft was only a promise with a script around it.
+- **Factory:** The builder closed the lock before the reviewer was done, so the owner had to open it twice. Review first, lock last.
+- **What surprised you?** (owner to fill in)
