@@ -6,6 +6,7 @@ sequenceDiagram
     participant Builder as Builder (Claude in the chat)
     participant Checks as Automatic checks
     participant Reviewer as Reviewer (a separate Claude)
+    participant GitHub as GitHub
     participant Sites as Test site and live site
 
     rect rgb(235, 243, 255)
@@ -37,7 +38,8 @@ sequenceDiagram
         end
         Builder->>Builder: Fix what failed
     end
-    Builder->>Builder: Commit to main (releases nothing)
+    Builder->>GitHub: Commit to main (releases nothing)
+    GitHub->>GitHub: Repeat the checks on a clean machine
     end
 
     rect rgb(235, 250, 238)
@@ -47,9 +49,12 @@ sequenceDiagram
     You->>Sites: Try it on your phone
     alt You accept
         You->>Builder: Accept
-        Builder->>Sites: Release the same version to the live site
+        Builder->>GitHub: Is this version green?
+        GitHub-->>Builder: Yes (if not, it stops here)
+        Builder->>You: May I release it? (yes/no prompt)
+        You->>Sites: Yes: the same version goes live
         Builder->>Sites: Check the live site
-        Builder->>Builder: Mark the version as accepted
+        Builder->>You: May I mark it as accepted? (yes/no prompt)
         You->>Builder: Say what surprised you
     else You reject
         You->>Builder: Reject, and say why
